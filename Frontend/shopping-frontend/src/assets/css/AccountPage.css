@@ -1,0 +1,242 @@
+/* Page layout */
+.account-page {
+  padding: 56px 20px 80px;
+}
+
+.account-shell.container {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 12px;
+  max-width: 1060px;
+  padding: 16px;
+  border: 1px solid #e8edf3;
+  border-radius: 30px;
+  background: #fff;
+  box-shadow: 0 22px 60px rgba(23, 32, 51, 0.1);
+}
+
+/* Left visual panel */
+.account-visual {
+  position: relative;
+  overflow: hidden;
+  min-height: 540px;
+  padding: 38px;
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      circle at 20% 95%,
+      rgba(136, 191, 219, 0.85),
+      transparent 38%
+    ),
+    linear-gradient(150deg, #182337, #354e6d);
+  color: #fff;
+}
+
+.account-visual-brand,
+.account-visual h2 {
+  position: relative;
+  z-index: 1;
+}
+
+.account-visual-brand {
+  font-weight: 700;
+}
+
+.account-visual h2 {
+  max-width: 330px;
+  margin-top: 80px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+.account-visual-glow {
+  position: absolute;
+  right: -80px;
+  bottom: -160px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: rgba(180, 221, 241, 0.45);
+  filter: blur(55px);
+}
+
+/* Right content panel */
+.account-content {
+  align-self: center;
+  padding: clamp(24px, 4vw, 56px);
+}
+
+.account-content h1 {
+  margin-bottom: 8px;
+  color: #172033;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 700;
+}
+
+.account-intro {
+  margin-bottom: 30px;
+  color: #768293;
+}
+
+/* Form fields */
+.account-content .form-label {
+  color: #394960;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.account-content .form-control,
+.account-content .form-select {
+  min-height: 46px;
+  padding: 10px 13px;
+  border: 1px solid #d9e0e8;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.account-content .form-control:focus,
+.account-content .form-select:focus {
+  border-color: #4b6084;
+  box-shadow: 0 0 0 3px rgba(75, 96, 132, 0.12);
+}
+
+.account-name-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+/* Password show and hide button */
+.account-password-field {
+  position: relative;
+}
+
+.account-password-field .form-control {
+  padding-right: 76px;
+}
+
+.account-password-field button {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  padding: 5px;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: #4b6084;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Login and registration submit button */
+.account-submit.btn {
+  width: 100%;
+  padding: 11px 18px;
+  border: 1px solid #4b6084;
+  border-radius: 9px;
+  background: #4b6084;
+  font-weight: 600;
+}
+
+.account-submit.btn:hover,
+.account-submit.btn:focus {
+  border-color: #30415e;
+  background: #30415e;
+}
+
+/* Link between login and registration forms */
+.account-switch {
+  margin: 18px 0 0;
+  color: #768293;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.account-switch button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #30415e;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Profile details */
+.account-details {
+  margin: 24px 0;
+}
+
+.account-details div {
+  padding: 14px 0;
+  border-bottom: 1px solid #e5e9ef;
+}
+
+.account-details dt {
+  color: #768293;
+  font-size: 0.9rem;
+}
+
+.account-details dd {
+  margin: 5px 0 0;
+  color: #172033;
+  font-weight: 600;
+}
+
+/* Logout button */
+.account-content .account-outline-button.btn {
+  padding: 10px 20px;
+  border: 1px solid #4b6084;
+  border-radius: 10px;
+  background: transparent;
+  color: #30415e;
+  font-weight: 600;
+  box-shadow: none;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.account-content .account-outline-button.btn:hover,
+.account-content .account-outline-button.btn:active {
+  border-color: #4b6084;
+  background: #4b6084;
+  color: #fff;
+}
+
+.account-content .account-outline-button.btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(75, 96, 132, 0.18);
+}
+
+/* Tablet layout */
+@media (max-width: 800px) {
+  .account-shell.container {
+    grid-template-columns: 1fr;
+  }
+  .account-visual {
+    min-height: 220px;
+  }
+  .account-visual h2 {
+    margin-top: 28px;
+    font-size: 2rem;
+  }
+}
+
+/* Mobile layout */
+@media (max-width: 480px) {
+  .account-page {
+    padding: 28px 12px 50px;
+  }
+  .account-visual {
+    padding: 24px;
+  }
+  .account-content {
+    padding: 20px 12px 28px;
+  }
+  .account-name-row {
+    grid-template-columns: 1fr;
+  }
+}

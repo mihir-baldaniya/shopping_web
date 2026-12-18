@@ -1,0 +1,304 @@
+/* Sticky navbar */
+.store-navbar.navbar {
+  position: sticky;
+  top: 16px;
+  z-index: 1030;
+  width: calc(100% - 40px);
+  max-width: 1200px;
+  margin: 16px auto 0;
+  padding: 10px 14px;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  background: rgba(238, 241, 245, 0.88);
+  box-shadow: 0 12px 32px rgba(23, 32, 51, 0.09);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.store-navbar-inner {
+  padding: 0 12px;
+}
+
+/* Store name */
+.store-navbar .store-brand {
+  margin: 0;
+  color: #172033;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.store-navbar .store-brand:hover,
+.store-navbar .store-brand:focus {
+  color: #172033;
+}
+
+/* Navigation links */
+.store-nav {
+  align-items: center;
+  gap: 28px;
+}
+
+.store-navbar .store-nav-link,
+.store-navbar .store-nav-link.active {
+  display: inline-block;
+  padding: 9px 0;
+  background: transparent;
+  color: #657286;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.store-navbar .store-nav-link:hover,
+.store-navbar .store-nav-link:focus-visible,
+.store-navbar .store-nav-link.active:hover {
+  color: #172033;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+/* Profile icon */
+.store-profile-wrap {
+  position: relative;
+}
+
+.store-profile {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid #4b6084;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.62);
+  color: #4b6084;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.store-profile:hover,
+.store-profile:focus-visible {
+  background: #4b6084;
+  color: #fff;
+}
+
+.store-profile svg {
+  width: 22px;
+  height: 22px;
+}
+
+.store-profile svg path {
+  fill: currentColor;
+}
+
+/* Profile preview card */
+.store-profile-card {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1040;
+  display: flex;
+  width: min(290px, calc(100vw - 32px));
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px;
+  border: 1px solid #e5e9ef;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(23, 32, 51, 0.15);
+}
+
+.store-profile-card > strong {
+  color: #172033;
+  font-size: 1rem;
+}
+
+.store-profile-email {
+  overflow: hidden;
+  color: #657286;
+  font-size: 0.9rem;
+  text-overflow: ellipsis;
+}
+
+/* Expanded profile details and actions */
+.store-profile-more {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e5e9ef;
+}
+
+.store-profile-more p {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  color: #657286;
+  font-size: 0.9rem;
+}
+
+.store-profile-more p strong {
+  color: #172033;
+  text-transform: capitalize;
+}
+
+.store-profile-more a,
+.store-profile-more button {
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: #30415e;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.store-profile-more a:hover,
+.store-profile-more button:hover {
+  color: #172033;
+  text-decoration: underline;
+}
+
+/* Mobile menu button */
+.store-navbar .navbar-toggler {
+  border: 0;
+}
+
+.store-navbar .navbar-toggler:focus {
+  box-shadow: 0 0 0 3px rgba(75, 96, 132, 0.15);
+}
+
+/* Center navigation on larger screens */
+@media (min-width: 768px) {
+  .store-navbar-inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+
+  .store-navbar .store-brand {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .store-navbar .store-navigation {
+    grid-column: 2;
+    justify-self: center;
+    flex-grow: 0;
+  }
+
+  .store-profile-wrap {
+    grid-column: 3;
+    justify-self: end;
+  }
+}
+
+/* Stack navigation on mobile */
+@media (max-width: 767px) {
+  .store-navbar.navbar {
+    width: calc(100% - 24px);
+    padding: 10px;
+    border-radius: 26px;
+  }
+
+  .store-navbar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .store-navbar .store-brand {
+    margin-right: auto;
+  }
+
+  .store-profile-wrap {
+    order: 1;
+  }
+
+  .store-navbar .navbar-toggler {
+    order: 2;
+  }
+
+  .store-navbar .store-navigation {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .store-nav {
+    align-items: flex-start;
+    gap: 10px;
+    padding-top: 12px;
+  }
+}
+
+/* Logout confirmation popup */
+.logout-confirm-modal .modal-content {
+  border: 1px solid #e5e9ef;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(23, 32, 51, 0.16);
+}
+
+.logout-confirm-modal .modal-header,
+.logout-confirm-modal .modal-footer {
+  border: 0;
+}
+
+.logout-confirm-modal .modal-header {
+  padding: 24px 26px 12px;
+}
+
+.logout-confirm-modal .modal-title {
+  color: #172033;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.logout-confirm-modal .modal-body {
+  padding: 8px 26px 24px;
+  color: #536075;
+}
+
+.logout-confirm-modal .modal-footer {
+  gap: 10px;
+  padding: 0 26px 24px;
+}
+
+.logout-confirm-modal .modal-footer .btn {
+  min-width: 112px;
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 9px;
+  font-weight: 600;
+}
+
+.logout-confirm-modal .logout-cancel-button {
+  border: 1px solid #d9e0e8;
+  background: #fff;
+  color: #30415e;
+}
+
+.logout-confirm-modal .logout-action-button {
+  border: 1px solid #4b6084;
+  background: #4b6084;
+  color: #fff;
+}
+
+.logout-confirm-modal .logout-action-button:hover {
+  border-color: #30415e;
+  background: #30415e;
+}
+
+/* Reduce animation when requested by the device */
+@media (prefers-reduced-motion: reduce) {
+  .store-navbar .store-nav-link,
+  .store-profile {
+    transition: none;
+  }
+}

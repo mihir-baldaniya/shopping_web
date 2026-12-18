@@ -1,0 +1,117 @@
+/* Page layout */
+.add-product-page {
+  padding: 48px 0 80px;
+}
+
+.add-product-page .container {
+  max-width: 860px;
+}
+
+/* Back link */
+.add-product-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  color: rgb(75, 96, 132);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.7s ease;
+}
+
+.add-product-back:hover {
+  color: #172033;
+}
+
+.add-product-back svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Page heading */
+.add-product-heading {
+  margin-bottom: 24px;
+}
+
+.add-product-heading h1 {
+  margin-bottom: 8px;
+  color: #172033;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 700;
+}
+
+.add-product-heading p {
+  margin: 0;
+  color: #4b5c74;
+}
+
+/* Form panel */
+.add-product-panel {
+  padding: clamp(24px, 4vw, 40px);
+  border: 2px solid #f8fbff;
+  border-radius: 50px;
+  background: #eff1f4;
+  box-shadow: 0 12px 36px rgba(23, 32, 51, 0.05);
+}
+
+.add-product-panel .form-label {
+  color: #344054;
+  font-weight: 600;
+}
+
+.add-product-panel .form-control {
+  padding: 11px 13px;
+  border-color: #d9e0e8;
+  border-radius: 18px;
+}
+
+.add-product-panel .form-control:focus {
+  border-color: #7186a4;
+  box-shadow: 0 0 0 3px rgba(113, 134, 164, 0.15);
+}
+
+/* Image upload field */
+/* Image upload field */
+.add-product-panel .form-control[type="file"] {
+  padding: 0;
+  color: #4b5c74;
+  cursor: pointer;
+}
+
+.add-product-panel .form-control[type="file"]::file-selector-button {
+  margin: 0 14px 0 0;
+  padding: 11px 24px;
+  border: 0;
+  border-radius: 0;
+  background: #172033;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.7s ease;
+}
+
+.add-product-panel .form-control[type="file"]:hover::file-selector-button,
+.add-product-panel .form-control[type="file"]:focus::file-selector-button {
+  background: #4a5e80;
+}
+
+/* Submit button */
+.add-product-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 28px;
+}
+
+.add-product-actions .btn {
+  padding: 11px 24px;
+  border: 0;
+  border-radius: 15px;
+  background: #172033;
+  font-weight: 600;
+  transition: background-color 0.7s ease;
+}
+
+.add-product-actions .btn:hover,
+.add-product-actions .btn:focus {
+  background: #4a5e80;
+}
